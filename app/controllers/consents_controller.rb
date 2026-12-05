@@ -36,6 +36,7 @@ class ConsentsController < ApplicationController
     end
 
     if saved
+      ConsentMailer.granted(@consent).deliver_later
       redirect_to @consent, notice: "Consent was successfully created."
     else
       render :new, status: :unprocessable_content

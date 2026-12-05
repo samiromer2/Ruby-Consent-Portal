@@ -84,10 +84,13 @@ class ConsentsControllerTest < ActionDispatch::IntegrationTest
 
   test "should create consent for the signed-in citizen" do
     service = Service.create!(name: "New Service")
-    assert_difference([ "Consent.count", "ConsentEvent.count" ], 1) do
-      post consents_url, params: { consent: { citizen_id: citizens(:two).id, service_id: service.id } }
+    assert_enqueued_emails 1 do
+      assert_difference([ "Consent.count", "ConsentEvent.count" ], 1) do
+        post consents_url, params: { consent: { citizen_id: citizens(:two).id, service_id: service.id } }
+      end
     end
     consent = Consent.last
+    assert_enqueued_email_with ConsentMailer, :granted, args: [ consent ]
     assert_redirected_to consent_url(consent)
     assert_equal users(:one).citizen, consent.citizen
 
