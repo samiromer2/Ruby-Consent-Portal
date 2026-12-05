@@ -1,0 +1,6 @@
+Hello <%= @consent.citizen.name %>,
+
+Your consent for <%= @consent.service.name %> has been revoked. It is no longer active as of <%= l @consent.revoked_at, format: :long %>.
+
+You can review your consent history after signing in:
+<%= root_url %>

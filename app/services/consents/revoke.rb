@@ -7,6 +7,8 @@ module Consents
         consent.revoke!
         consent.consent_events.create!(action: :revoked, user:)
       end
+
+      ConsentMailer.revoked(consent).deliver_later
     end
   end
 end

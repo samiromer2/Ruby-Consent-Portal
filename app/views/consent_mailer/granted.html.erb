@@ -1,0 +1,8 @@
+<p>Hello <%= @consent.citizen.name %>,</p>
+
+<p>
+  Your consent for <strong><%= @consent.service.name %></strong> has been granted.
+  It was recorded on <%= l @consent.granted_at, format: :long %> and is active until you revoke it.
+</p>
+
+<p>You can review or revoke it after signing in: <%= link_to "Consent Portal", root_url %></p>
